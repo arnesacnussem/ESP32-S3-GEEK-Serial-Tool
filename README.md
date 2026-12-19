@@ -1,5 +1,7 @@
 # ESP32-S3-GEEK Serial Tool
 
+**[打开在线控制台](https://arnesacnussem.github.io/ESP32-S3-GEEK-Serial-Tool/)** · 建议使用支持 Web Bluetooth 的 Chrome 或 Edge。串口数据通过蓝牙在浏览器与设备之间传输。
+
 把一块 [Waveshare ESP32-S3-GEEK](https://docs.waveshare.com/ESP32-S3-GEEK) 接到目标设备的串口上，随手记录日志，不必一直开着串口助手。板载小屏显示最近输出和存储用量；需要整理日志时，用蓝牙连上网页控制台同步、查看和下载。
 
 项目仍在开发中。长时间运行、高负载和断电等情况尚未充分验证，**重要日志请同时用其他方式备份**。
@@ -92,7 +94,7 @@ ESP32-S3、16 MB Flash、2 MB PSRAM，240 × 135 ST7789 屏幕和一个 BOOT 按
 ## 使用
 
 1. 按上表接线并为 GEEK 供电，目标设备的输出会开始进入缓冲区。
-2. 用支持 Web Bluetooth 的浏览器打开部署好的网页控制台。页面需要通过 HTTPS 提供，不能直接用 `file://` 打开；本地开发可用 localhost。
+2. 打开[在线控制台](https://arnesacnussem.github.io/ESP32-S3-GEEK-Serial-Tool/)，点击「连接设备」，选择 `GEEK-Capture`。自行部署时需要 HTTPS；本地开发可用 localhost。
 3. 首次配对时，核对浏览器所在设备与 GEEK 屏幕上的数字是否一致，一致就在 GEEK 上长按 BOOT 约 2 秒。
 4. 在网页上查看在线终端、同步 PSRAM 缓冲，或读取 Flash 中已保存的日志。也可以在设备上长按 BOOT 把当前缓冲保存到 Flash（需串口已静默约 5 秒）。
 
