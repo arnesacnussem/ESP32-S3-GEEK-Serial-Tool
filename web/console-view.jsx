@@ -15,6 +15,7 @@ import { formatBytes, formatEta } from './transfer-progress.js';
 import GhosttyTerminal from './ghostty-terminal.jsx';
 import PlainTerminal from './plain-terminal.jsx';
 import LogViewer from './log-viewer.jsx';
+import FirmwareDialog from './firmware-dialog.jsx';
 
 const CARD = 'border-[#293b38] bg-[#14201e]';
 const MUTED = 'text-[#9baea9]';
@@ -157,7 +158,7 @@ export default function ConsoleView({ app }) {
 
       {!supported && <Alert className="mb-5 border-[#4c5a3f] bg-[#1a2418] text-[#d8e6c8]">
         <AlertCircle className="size-4" />
-        <AlertTitle>当前环境无法连接设备</AlertTitle>
+        <AlertTitle>当前环境无法通过蓝牙连接设备</AlertTitle>
         <AlertDescription>需要支持 Web Bluetooth 的浏览器与 HTTPS 页面。</AlertDescription>
       </Alert>}
       {error && <Alert className="mb-5 border-[#713f3b] bg-[#2a1817] text-[#ffb8a9]">
@@ -225,6 +226,7 @@ export default function ConsoleView({ app }) {
           <CardContent className="flex min-h-64 flex-col items-center justify-center p-6 text-center">
             <div className="mb-4 flex size-12 items-center justify-center rounded-xl bg-[#213f32] text-lg font-semibold text-[#a2edaa]" aria-hidden="true">G</div>
             <h2 className="text-base font-semibold">{pending ? '正在建立安全连接' : '从连接设备开始'}</h2>
+            {!pending && <FirmwareDialog />}
             {pending && <p className={`mt-2 max-w-sm text-sm ${MUTED}`}>请在设备上核对配对数字并确认。</p>}
           </CardContent>
         </Card>

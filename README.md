@@ -1,6 +1,8 @@
 # ESP32-S3-GEEK Serial Tool
 
-**[打开在线控制台](https://arnesacnussem.github.io/ESP32-S3-GEEK-Serial-Tool/)** · 建议使用支持 Web Bluetooth 的 Chrome 或 Edge。串口数据通过蓝牙在浏览器与设备之间传输。
+**[打开在线控制台](https://arnesacnussem.github.io/ESP32-S3-GEEK-Serial-Tool/)** · [USB 在线刷写](#usb-在线刷写) · [下载固件](https://github.com/arnesacnussem/ESP32-S3-GEEK-Serial-Tool/releases/latest)
+
+控制台通过 Web Serial 刷写固件，通过 Web Bluetooth 连接设备、收发串口数据和同步日志。
 
 把一块 [Waveshare ESP32-S3-GEEK](https://docs.waveshare.com/ESP32-S3-GEEK) 接到目标设备的串口上，随手记录日志，不必一直开着串口助手。板载小屏显示最近输出和存储用量；需要整理日志时，用蓝牙连上网页控制台同步、查看和下载。
 
@@ -106,6 +108,19 @@ ESP32-S3、16 MB Flash、2 MB PSRAM，240 × 135 ST7789 屏幕和一个 BOOT 按
 - **Flash 日志**：只有在设备上长按 BOOT 才会写入，按 `log_01.gzc`、`log_02.gzc` 依次命名（`.gzc` 容器内是逐块的原始或 Zstd 数据）。校验通过后设备的 PSRAM 缓冲会被清空，避免重复保存；保存失败则保留缓冲。网页下载 Flash 日志同样先落到本地缓存，再查看或导出。
 - **浏览器本地记录**：保存在 IndexedDB，清除站点数据会一并清除。
 
+## USB 在线刷写
+
+适用于 Waveshare ESP32-S3-GEEK（16 MB Flash、2 MB PSRAM）。**进入下载模式前请先保存 PSRAM 日志**，重启后未保存的数据会丢失。
+
+1. 用电脑上的 Chrome 或 Edge 打开[在线控制台](https://arnesacnussem.github.io/ESP32-S3-GEEK-Serial-Tool/)。先断开控制台的蓝牙连接，点击「USB 刷写固件」。无需蓝牙配对。
+2. 关闭串口监视器。按住 GEEK 的 BOOT 键插入 USB，插好后松开。
+3. 选择刷写方式，再选择 GEEK 对应的 USB 串口：
+   - **更新固件**（默认）：适用于已安装本项目且分区表匹配的设备。仅写入应用 `geek-update.bin`（`0x10000`），保留 Flash 日志、设置和配对信息。
+   - **首次安装 / 恢复**：适用于新板或需要重装的设备。写入完整镜像 `geek-factory.bin`（`0x0`），包含引导程序、分区表、应用和空白 LittleFS。**清空全部 Flash 数据**，请先备份。
+4. 等待写入和校验完成，期间保持 USB 连接和页面打开。若设备未自动启动，重新插拔 USB。
+
+网页会校验下载文件的 SHA-256，并在写入后核对 Flash 校验值。也可在 [GitHub Releases](https://github.com/arnesacnussem/ESP32-S3-GEEK-Serial-Tool/releases/latest) 下载 `.bin` 和 `SHA256SUMS`，使用 esptool 按上述地址写入。
+
 ## 构建与烧录
 
 安装 [PlatformIO Core](https://docs.platformio.org/en/latest/core/installation/index.html) 和 [Node.js](https://nodejs.org/)（建议 22 LTS 或更新版本）。在仓库根目录构建固件，确认串口后执行最后一行烧录：
@@ -135,6 +150,8 @@ npx vite preview
 ```
 
 产物是单文件 `web/dist/index.html`，可直接部署到任意 HTTPS 静态站点，无需应用服务器。当前构建还会生成 `manifest.webmanifest`、Service Worker、PNG 图标和传统浏览器使用的 `favicon.ico`；把整个 `web/dist/` 目录部署后，支持安装为 PWA 和离线打开页面。即使只复制 `index.html`，页面本身仍可正常运行，只是没有 PWA 安装和离线壳能力。更多细节见 [WEB_CONSOLE.md](docs/design/WEB_CONSOLE.md)。
+
+自行托管 USB 刷写功能时，还需将 [web/firmware.json](web/firmware.json) 中 `tag` 对应的两个 `.bin` 文件放入 `web/dist/firmware/<tag>/`。GitHub Pages 部署会自动下载并验证这两个文件。
 
 ## 一些限制
 

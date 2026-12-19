@@ -33,6 +33,13 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Include verified release images
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(node -p "require('./firmware.json').tag")
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern 'geek-*.bin' --dir "dist/firmware/$tag"
+          node test/firmware-release.mjs
       - uses: actions/upload-pages-artifact@v5
         with:
           path: web/dist

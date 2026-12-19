@@ -1,0 +1,16 @@
+{
+  "tag": "firmware-v0.1.0",
+  "partitionMd5": "381f777a6379a507cebb72b94f618656",
+  "update": {
+    "name": "geek-update.bin",
+    "size": 1310432,
+    "sha256": "f9f52533e543d0ebdabee7ee75c2108ed2316fcd66588b70cf37655b6334fe6c",
+    "md5": "735bff4cb2e6eee121ce9bdaa28970dc"
+  },
+  "factory": {
+    "name": "geek-factory.bin",
+    "size": 16777216,
+    "sha256": "abfc4efc5fade6981460b5ab1ca066e50babc524bd132c650855f154d81ffc08",
+    "md5": "bb9d0810d58cdb7c0e18411e4d47c9b8"
+  }
+}
