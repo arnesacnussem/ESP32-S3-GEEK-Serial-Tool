@@ -1,0 +1,37 @@
+# Build output
+.pio/
+.platformio/
+.build/
+web/dist/
+web/coverage/
+
+# Installed dependencies and local toolchains
+node_modules/
+.venv/
+
+# Tool caches and local state
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.eslintcache
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Local captured test data (may contain machine logs) and downloaded exports
+log_*.txt
+psram_*.bin
+psram_*.txt
+*.gzc
+data/*
+!data/.gitkeep
+
+# Logs
+*.log

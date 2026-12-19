@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN" class="dark"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1415">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Crect%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%2212%22%20fill%3D%22%23a2edaa%22%2F%3E%3Cg%20transform%3D%22translate%288%208%29%20scale%280.833333%29%22%20fill%3D%22none%22%20stroke%3D%22%230d1415%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%227%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%224%22%20cy%3D%2220%22%20r%3D%221%22%2F%3E%3Cpath%20d%3D%22M4.7%2019.3%2019%205%22%2F%3E%3Cpath%20d%3D%22m21%203-3%201%202%202Z%22%2F%3E%3Cpath%20d%3D%22M9.26%207.68%205%2012l2%205%22%2F%3E%3Cpath%20d%3D%22m10%2014%205%202%203.5-3.5%22%2F%3E%3Cpath%20d%3D%22m18%2012%201-1%201%201-1%201Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>GEEK Capture · 设备控制台</title></head><body><div id="root"></div>
+<script type="module" src="/src.jsx"></script>
+<script>
+  // Installable app when the built page is served next to its manifest and worker.
+  // A lone index.html still runs: registration simply is unavailable there.
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' ||
+      location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {});
+    });
+  }
+</script>
+</body></html>

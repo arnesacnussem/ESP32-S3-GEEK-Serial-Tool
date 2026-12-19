@@ -1,0 +1,40 @@
+{
+  "name": "geek-ble-status",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "test": "node --test test/*.test.js",
+    "test:baud-browser": "node test/baud-browser.mjs",
+    "test:terminal-browser": "node test/terminal-browser.mjs",
+    "test:monaco-browser": "node test/monaco-browser.mjs",
+    "test:manual-sync-browser": "node test/manual-sync-browser.mjs",
+    "test:offline-cache-browser": "node test/offline-cache-browser.mjs",
+    "test:progress-browser": "node test/progress-browser.mjs",
+    "test:pwa-browser": "node test/pwa-browser.mjs"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@bokuweb/zstd-wasm": "0.0.27",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cn": "^0.5.2",
+    "ghostty-web": "0.4.0",
+    "lucide-react": "^1.70.0",
+    "monaco-editor": "0.52.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "fake-indexeddb": "6.2.7",
+    "shadcn": "^4.23.0",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.4.0",
+    "vite": "5.4.21",
+    "vite-plugin-singlefile": "2.1.0"
+  }
+}

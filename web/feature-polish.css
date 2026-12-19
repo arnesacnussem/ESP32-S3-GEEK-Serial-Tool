@@ -1,0 +1,26 @@
+.settingsList {
+  display: grid;
+  gap: 4px;
+}
+
+.settingRow p { font-size: 12px; }
+
+.dangerConfirm {
+  border-color: #8e5148;
+  background: #241716;
+}
+
+.dangerConfirm p {
+  margin: 8px 0 14px;
+  color: #f2c9c3;
+}
+
+.file > .formRow { flex-shrink: 0; }
+
+@media (max-width: 560px) {
+  .file { align-items: stretch; flex-direction: column; }
+  .file > .formRow { display: grid; grid-template-columns: 1fr; }
+  .settingRow { grid-template-columns: 1fr; align-items: start; }
+  .settingRow button { justify-self: start; }
+  .settingRow input[type="range"] { width: 100%; }
+}
