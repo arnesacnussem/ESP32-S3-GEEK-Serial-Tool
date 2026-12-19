@@ -1,7 +1,7 @@
 import React from 'react';
 import { Toaster } from 'sonner';
 import {
-  AlertCircle, ArrowDownToLine, Check, CircleDot, HardDrive, Link2, Loader2,
+  AlertCircle, ArrowDownToLine, Check, CircleDot, ExternalLink, HardDrive, Link2, Loader2,
   Play, RefreshCw, Square, Trash2, Unplug, Usb,
 } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from './components/ui/alert';
@@ -125,6 +125,11 @@ export default function ConsoleView({ app }) {
         <div className="mb-3 flex items-center gap-3">
           <div className="flex size-9 items-center justify-center rounded-xl bg-[#a2edaa] text-[#0d1415]"><Usb className="size-5" /></div>
           <span className="font-mono text-sm tracking-[0.2em] text-[#a2edaa]">GEEK CAPTURE</span>
+          <a href="https://github.com/arnesacnussem/ESP32-S3-GEEK-Serial-Tool"
+            target="_blank" rel="noopener noreferrer"
+            className="ml-auto inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-md text-sm text-[#a2edaa] underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-[#a2edaa]">
+            GitHub 仓库 <ExternalLink className="size-4" aria-hidden="true" />
+          </a>
         </div>
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">设备控制台</h1>
         <p className={`mt-2 text-sm ${MUTED}`}>串口捕获、可靠同步与设备诊断</p>
